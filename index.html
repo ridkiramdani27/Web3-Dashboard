@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W3VAULT — Crypto Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCANLINE OVERLAY -->
+  <div class="scanlines"></div>
+  <div class="grid-bg"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">W3VAULT</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">◈</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="portfolio">
+        <span class="nav-icon">◉</span>
+        <span class="nav-label">Portfolio</span>
+      </a>
+      <a href="#" class="nav-item" data-page="trade">
+        <span class="nav-icon">⟳</span>
+        <span class="nav-label">Trade</span>
+      </a>
+      <a href="#" class="nav-item" data-page="nft">
+        <span class="nav-icon">◧</span>
+        <span class="nav-label">NFT</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <span class="nav-icon">◬</span>
+        <span class="nav-label">Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="nav-item">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">Settings</span>
+      </a>
+      <div class="network-status">
+        <span class="net-dot"></span>
+        <span class="net-label">ETH Mainnet</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="page-title">
+          <span class="title-tag">// DASHBOARD</span>
+          <span class="live-badge"><span class="pulse"></span>LIVE</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="gas-tracker">
+          <span class="gas-label">GAS</span>
+          <span class="gas-value" id="gasValue">24</span>
+          <span class="gas-unit">GWEI</span>
+        </div>
+        <div class="btc-ticker">
+          <span class="ticker-label">BTC</span>
+          <span class="ticker-val" id="btcTicker">$67,420</span>
+        </div>
+        <button class="wallet-btn" id="walletBtn">
+          <span class="wallet-icon">◈</span>
+          <span class="wallet-text" id="walletText">Connect Wallet</span>
+          <span class="wallet-chain" id="walletChain"></span>
+        </button>
+        <div class="notif-btn">
+          <span>⌖</span>
+          <span class="notif-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="pages">
+        <div class="page active" id="page-dashboard">
+
+      <!-- WALLET BANNER (shows when not connected) -->
+      <div class="wallet-banner" id="walletBanner">
+        <div class="banner-left">
+          <span class="banner-icon">◈</span>
+          <div>
+            <p class="banner-title">Connect Your Wallet</p>
+            <p class="banner-sub">Link MetaMask, WalletConnect, or Coinbase Wallet to track your portfolio in real-time.</p>
+          </div>
+        </div>
+        <div class="banner-actions">
+          <button class="connect-opt" id="connectMeta">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MM" width="20" />
+            MetaMask
+          </button>
+          <button class="connect-opt" id="connectWC">
+            <span>⬡</span> WalletConnect
+          </button>
+          <button class="connect-opt" id="connectCB">
+            <span>◉</span> Coinbase
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card" id="statTotal">
+          <div class="stat-label">TOTAL PORTFOLIO</div>
+          <div class="stat-value">$<span id="totalVal">84,291</span><span class="stat-decimals">.46</span></div>
+          <div class="stat-change positive" id="totalChange">▲ +4.82% today</div>
+          <canvas class="sparkline" id="spark0" width="120" height="36"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">24H PROFIT/LOSS</div>
+          <div class="stat-value positive">+$<span>3,902</span><span class="stat-decimals">.18</span></div>
+          <div class="stat-change positive">▲ Best day this week</div>
+          <canvas class="sparkline" id="spark1" width="120" height="36"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TOTAL ASSETS</div>
+          <div class="stat-value"><span>12</span><span class="stat-decimals"> tokens</span></div>
+          <div class="stat-change neutral">↔ 3 chains active</div>
+          <canvas class="sparkline" id="spark2" width="120" height="36"></canvas>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">STAKED VALUE</div>
+          <div class="stat-value">$<span>18,440</span><span class="stat-decimals">.00</span></div>
+          <div class="stat-change positive">▲ 21.9% APY avg</div>
+          <canvas class="sparkline" id="spark3" width="120" height="36"></canvas>
+        </div>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="dashboard-grid">
+
+        <!-- CHART PANEL -->
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <span class="panel-title">PORTFOLIO PERFORMANCE</span>
+            <div class="chart-tabs">
+              <button class="ctab active" data-range="1D">1D</button>
+              <button class="ctab" data-range="1W">1W</button>
+              <button class="ctab" data-range="1M">1M</button>
+              <button class="ctab" data-range="3M">3M</button>
+              <button class="ctab" data-range="1Y">1Y</button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <span class="chart-price" id="chartPrice">$84,291.46</span>
+            <span class="chart-pct positive" id="chartPct">+4.82%</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="mainChart"></canvas>
+            <div class="chart-tooltip" id="chartTooltip"></div>
+          </div>
+        </div>
+
+        <!-- ALLOCATION PIE -->
+        <div class="panel alloc-panel">
+          <div class="panel-header">
+            <span class="panel-title">ALLOCATION</span>
+          </div>
+          <div class="donut-wrap">
+            <canvas id="donutChart" width="180" height="180"></canvas>
+            <div class="donut-center">
+              <span class="donut-total">12</span>
+              <span class="donut-label">Assets</span>
+            </div>
+          </div>
+          <div class="alloc-legend" id="allocLegend"></div>
+        </div>
+
+        <!-- HOLDINGS TABLE -->
+        <div class="panel holdings-panel">
+          <div class="panel-header">
+            <span class="panel-title">HOLDINGS</span>
+            <input class="search-input" id="holdingSearch" placeholder="Search token..." />
+          </div>
+          <div class="table-wrap">
+            <table class="holdings-table">
+              <thead>
+                <tr>
+                  <th>ASSET</th>
+                  <th>PRICE</th>
+                  <th>24H</th>
+                  <th>BALANCE</th>
+                  <th>VALUE</th>
+                  <th>CHART</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TRANSACTIONS -->
+        <div class="panel tx-panel">
+          <div class="panel-header">
+            <span class="panel-title">RECENT TRANSACTIONS</span>
+            <span class="view-all">View All →</span>
+          </div>
+          <div class="tx-list" id="txList"></div>
+        </div>
+
+      </div><!-- /dashboard-grid -->
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+
+        <!-- GAS CHART -->
+        <div class="panel gas-panel">
+          <div class="panel-header">
+            <span class="panel-title">GAS TRACKER</span>
+            <span class="gas-badge" id="gasBadge">LOW</span>
+          </div>
+          <div class="gas-levels">
+            <div class="gas-tier">
+              <span class="tier-label">🐢 SLOW</span>
+              <span class="tier-val" id="gasSlow">18 gwei</span>
+              <span class="tier-time">~5 min</span>
+            </div>
+            <div class="gas-tier active">
+              <span class="tier-label">⚡ NORMAL</span>
+              <span class="tier-val" id="gasNormal">24 gwei</span>
+              <span class="tier-time">~1 min</span>
+            </div>
+            <div class="gas-tier">
+              <span class="tier-label">🚀 FAST</span>
+              <span class="tier-val" id="gasFast">32 gwei</span>
+              <span class="tier-time">~15 sec</span>
+            </div>
+          </div>
+          <canvas id="gasChart" height="60"></canvas>
+        </div>
+
+        <!-- MARKET MOVERS -->
+        <div class="panel movers-panel">
+          <div class="panel-header">
+            <span class="panel-title">MARKET MOVERS</span>
+            <div class="mover-tabs">
+              <button class="mtab active" data-type="gainers">Gainers</button>
+              <button class="mtab" data-type="losers">Losers</button>
+            </div>
+          </div>
+          <div class="movers-list" id="moversList"></div>
+        </div>
+
+        <!-- WATCHLIST -->
+        <div class="panel watch-panel">
+          <div class="panel-header">
+            <span class="panel-title">WATCHLIST</span>
+            <button class="add-watch">+ ADD</button>
+          </div>
+          <div class="watch-list" id="watchList"></div>
+        </div>
+
+      </div><!-- /bottom-row -->
+
+        </div><!-- /page-dashboard -->
+
+        <div class="page" id="page-trade" hidden>
+          <div class="panel trade-panel">
+            <div class="panel-header">
+              <span class="panel-title">TRADE</span>
+              <span class="panel-sub">Simulate swaps between tokens (balances update).</span>
+            </div>
+            <div class="trade-grid">
+              <div class="trade-field">
+                <label>From</label>
+                <select id="tradeFrom" class="select-input"></select>
+              </div>
+              <div class="trade-field">
+                <label>To</label>
+                <select id="tradeTo" class="select-input"></select>
+              </div>
+              <div class="trade-field">
+                <label>Amount</label>
+                <input id="tradeAmount" type="number" min="0" step="any" placeholder="0.0" class="text-input" />
+              </div>
+              <div class="trade-field">
+                <label>Estimated Receive</label>
+                <div id="tradeEstimate" class="estimate">-</div>
+              </div>
+              <button class="primary-btn" id="tradeSubmit">Swap</button>
+              <div class="trade-feedback" id="tradeFeedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-portfolio" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">PORTFOLIO</span>
+              <span class="panel-sub">A detailed breakdown coming soon.</span>
+            </div>
+            <div class="panel-body" style="padding: 18px; color: var(--muted);">
+              Stay tuned – portfolio analytics are on the way.
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-nft" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">NFT</span>
+              <span class="panel-sub">Your NFT gallery will appear here.</span>
+            </div>
+            <div class="panel-body" style="padding: 18px; color: var(--muted);">
+              Explore your collectibles in a future update.
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-analytics" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">ANALYTICS</span>
+              <span class="panel-sub">Market insights and charts.</span>
+            </div>
+            <div class="panel-body" style="padding: 18px; color: var(--muted);">
+              Analytics features will be enabled soon.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /pages -->
+    </div><!-- /content -->
+  </main>
+
+  <!-- WALLET MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="walletModal">
+      <div class="modal-header">
+        <span class="modal-title">◈ WALLET CONNECTED</span>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wallet-address-display">
+          <span class="wad-label">ADDRESS</span>
+          <span class="wad-val" id="walletAddress">0x742d...8F3a</span>
+          <button class="copy-btn" id="copyBtn">⎘ COPY</button>
+        </div>
+        <div class="wallet-balances">
+          <div class="wb-row"><span>ETH Balance</span><span class="wb-val">2.481 ETH</span></div>
+          <div class="wb-row"><span>USDC Balance</span><span class="wb-val">$12,400.00</span></div>
+          <div class="wb-row"><span>Network</span><span class="wb-val net-green">Ethereum</span></div>
+        </div>
+        <button class="disconnect-btn" id="disconnectBtn">DISCONNECT WALLET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOKEN DETAILS MODAL -->
+  <div class="modal-overlay" id="tokenModalOverlay">
+    <div class="modal" id="tokenModal">
+      <div class="modal-header">
+        <span class="modal-title" id="tokenModalTitle">TOKEN</span>
+        <button class="modal-close" id="tokenModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="token-detail-row">
+          <span>Price</span><span id="tokenPrice">$0</span>
+        </div>
+        <div class="token-detail-row">
+          <span>Balance</span><span id="tokenBalance">0</span>
+        </div>
+        <div class="token-detail-row">
+          <span>Value</span><span id="tokenValue">$0</span>
+        </div>
+        <div class="modal-actions">
+          <button class="primary-btn" id="tokenBuy">Buy</button>
+          <button class="secondary-btn" id="tokenSell">Sell</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
